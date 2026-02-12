@@ -29,8 +29,8 @@ export default function InputForm({ onSubmit, isLoading }: InputFormProps) {
   const showWarning = message.length > 0 && !isValid;
 
   return (
-    <form onSubmit={handleSubmit} className="w-full max-w-2xl mx-auto space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-700">
-      
+    <form onSubmit={handleSubmit} className="w-full max-w-2xl mx-auto space-y-6">
+
       {/* Optional Fields Row */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="relative group">
@@ -42,7 +42,7 @@ export default function InputForm({ onSubmit, isLoading }: InputFormProps) {
             value={productName}
             onChange={(e) => setProductName(e.target.value)}
             placeholder="Product (Optional)"
-            className="w-full pl-10 pr-4 py-3 bg-white/5 border border-white/10 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all placeholder:text-gray-500 text-sm"
+            className="w-full pl-10 pr-4 py-3 bg-white border border-black rounded-lg focus:ring-2 focus:ring-black focus:border-black outline-none transition-all placeholder:text-gray-400 text-sm text-black"
           />
         </div>
 
@@ -55,7 +55,7 @@ export default function InputForm({ onSubmit, isLoading }: InputFormProps) {
             value={channel}
             onChange={(e) => setChannel(e.target.value)}
             placeholder="Channel (e.g. Email, Chat)"
-            className="w-full pl-10 pr-4 py-3 bg-white/5 border border-white/10 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all placeholder:text-gray-500 text-sm"
+            className="w-full pl-10 pr-4 py-3 bg-white border border-black rounded-lg focus:ring-2 focus:ring-black focus:border-black outline-none transition-all placeholder:text-gray-400 text-sm text-black"
           />
         </div>
       </div>
@@ -70,16 +70,16 @@ export default function InputForm({ onSubmit, isLoading }: InputFormProps) {
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Paste the customer message here... (Min 10 chars, 3 words)"
           className={cn(
-            "w-full pl-10 pr-4 py-4 min-h-[200px] bg-white/5 border rounded-2xl focus:ring-2 outline-none transition-all resize-none placeholder:text-gray-500 text-base leading-relaxed",
-            showWarning 
-              ? "border-red-500/50 focus:border-red-500/50 focus:ring-red-500/20" 
-              : "border-white/10 focus:ring-blue-500 focus:border-transparent"
+            "w-full pl-10 pr-4 py-4 min-h-[200px] bg-white border rounded-lg focus:ring-2 outline-none transition-all resize-none placeholder:text-gray-400 text-base leading-relaxed text-black",
+            showWarning
+              ? "border-red-500 focus:border-red-500 focus:ring-red-500/20"
+              : "border-black focus:ring-black focus:border-black"
           )}
           required
         />
         {showWarning && (
-          <p className="absolute bottom-4 right-4 text-xs text-red-400 bg-black/50 px-2 py-1 rounded backdrop-blur-sm">
-             Must be meaningful (10+ chars, 3+ words)
+          <p className="absolute bottom-4 right-4 text-xs text-red-600 bg-red-50 px-2 py-1 rounded border border-red-200">
+            Must be meaningful (10+ chars, 3+ words)
           </p>
         )}
       </div>
@@ -90,10 +90,10 @@ export default function InputForm({ onSubmit, isLoading }: InputFormProps) {
           type="submit"
           disabled={isLoading || !isValid}
           className={cn(
-            "flex items-center gap-2 px-8 py-3 rounded-full font-medium transition-all duration-300 shadow-lg shadow-blue-500/20",
+            "flex items-center gap-2 px-8 py-3 rounded-lg font-medium transition-all duration-200 border",
             isLoading || !isValid
-              ? "bg-gray-700 text-gray-400 cursor-not-allowed opacity-50"
-              : "bg-blue-600 hover:bg-blue-500 text-white hover:shadow-blue-500/40 hover:-translate-y-0.5 active:translate-y-0"
+              ? "bg-gray-100 text-gray-400 border-gray-300 cursor-not-allowed"
+              : "bg-black text-white border-black hover:bg-white hover:text-black active:scale-[0.98]"
           )}
         >
           {isLoading ? (

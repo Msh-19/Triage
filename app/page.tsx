@@ -38,30 +38,27 @@ export default function Home() {
   };
 
   return (
-    <main className="min-h-screen py-12 px-4 sm:px-6 relative overflow-hidden">
-      
-      {/* Background Decor */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-blue-500/10 rounded-full blur-[100px] pointer-events-none" />
+    <main className="py-12 px-4 sm:px-6 relative">
 
-      <div className="max-w-4xl mx-auto relative z-10">
-        
+      <div className="max-w-4xl mx-auto">
+
         {/* Header */}
         <div className="text-center mb-12 space-y-4">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md mb-4">
-            <Sparkles size={14} className="text-blue-400" />
-            <span className="text-xs font-medium text-blue-200 tracking-wide uppercase">AI Customer Support Triage</span>
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-black bg-white mb-4">
+            <Sparkles size={14} className="text-black" />
+            <span className="text-xs font-medium text-black tracking-wide uppercase">AI Customer Support Triage</span>
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-white to-gray-400">
+          <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-black">
             Support Intelligence
           </h1>
-          <p className="text-gray-400 max-w-lg mx-auto text-lg">
+          <p className="text-gray-500 max-w-lg mx-auto text-lg">
             Instantly analyze customer sentiment, urgency, and category with AI.
           </p>
         </div>
 
         {/* Error Banner */}
         {error && (
-          <div className="w-full max-w-2xl mx-auto mb-8 p-4 bg-red-500/10 border border-red-500/20 rounded-xl flex items-center gap-3 text-red-200 animate-in fade-in slide-in-from-top-4">
+          <div className="w-full max-w-2xl mx-auto mb-8 p-4 bg-red-50 border border-red-300 rounded-xl flex items-center gap-3 text-red-700">
             <AlertTriangle size={20} className="shrink-0" />
             <p className="text-sm font-medium">{error}</p>
           </div>
@@ -74,7 +71,7 @@ export default function Home() {
         {result && (
           <div className="mt-12">
             <div className="flex items-center justify-center mb-8">
-              <div className="h-px bg-gradient-to-r from-transparent via-white/10 to-transparent w-full max-w-xs" />
+              <div className="h-px bg-black/10 w-full max-w-xs" />
             </div>
             <ResultsPanel result={result} />
           </div>
