@@ -31,7 +31,7 @@ export default function RootLayout({
           {children}
         </div>
         <footer className="w-full py-6 text-center text-gray-400 text-sm border-t border-black/10">
-          Made with ❤️ by Mohammed
+          Made with ☕ by Mohammed
         </footer>
       </body>
     </html>
